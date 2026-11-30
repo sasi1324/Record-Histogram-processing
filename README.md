@@ -1,7 +1,3 @@
-# Histogram Equalization Using OpenCV (Grayscale & Color Images)
-
----
-
 ## Aim
 
 To write a Python program using OpenCV to perform histogram equalization on both grayscale and color images to enhance image contrast and brightness.
@@ -67,31 +63,98 @@ Display original color image, histogram, enhanced image, and enhanced histogram 
 
 ---
 
-## Program
+
 
 ### Developed By:
-**Name:** ____________________________  
 
-### Register No:
-____________________________  
+### Name:  Sasinthara S
+### Reg. No:  212223110058
 
+## Program
+```
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+Histogram Equalization for Grayscale Images
+img = cv2.imread('img3.jpg', cv2.IMREAD_GRAYSCALE)
+plt.imshow(img, cmap='gray')
+plt.title('Original Image')
+plt.show()
+
+plt.hist(img.ravel(),256,range = [0, 255]);
+plt.title('Original Image')
+plt.show()
+
+img_eq = cv2.equalizeHist(img)
+plt.hist(img_eq.ravel(), 256, range = [0, 256])
+plt.title('Equalized Histogram')
+Text(0.5, 1.0, 'Equalized Histogram')
+
+plt.imshow(img_eq, cmap='gray')
+plt.title('Original Image')
+plt.show()
+
+Histogram Equalization for Color Images
+img = cv2.imread('img3.jpg', cv2.IMREAD_COLOR)
+img_hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+img_hsv[:,:,2] = cv2.equalizeHist(img_hsv[:, :, 2])
+img_eq = cv2.cvtColor(img_hsv, cv2.COLOR_HSV2BGR)
+ plt.imshow(img_eq[:,:,::-1]); plt.title('Equalized Image');plt.show()
+
+plt.hist(img_eq.ravel(),256,range = [0, 256]); plt.title('Histogram Equalized');plt.show()
+
+plt.figure(figsize = (30,10))
+plt.subplot(221); plt.imshow(img[:, :, ::-1]); plt.title('Original Color Image')
+plt.subplot(222); plt.imshow(img_eq[:, :, ::-1]); plt.title('Equalized Image')
+plt.show()
+
+plt.figure(figsize = [15,4])
+plt.subplot(121); plt.hist(img.ravel(),256,range = [0, 256]); plt.title('Original Image')
+plt.subplot(122); plt.hist(img_eq.ravel(),256,range = [0, 256]); plt.title('Histogram Equalized')
+Text(0.5, 1.0, 'Histogram Equalized')
+
+ 
+```
 ---
 
 ##  Output
 
+
+
+
+
 ### Grayscale Histogram Equalization
 
-- Original grayscale image is displayed  
-- Histogram of original grayscale image is plotted  
-- Enhanced image after histogram equalization is displayed  
-- Histogram of enhanced grayscale image shows improved contrast  
+- Original grayscale image is displayed
+
+<img width="552" height="343" alt="download" src="https://github.com/user-attachments/assets/c2abf13c-461b-41b0-b808-9f6335840923" />
+
+- Histogram of original grayscale image is plotted
+
+<img width="570" height="434" alt="download" src="https://github.com/user-attachments/assets/1324024f-9d2e-465a-ba46-b14b81ae8553" />
+
+- Enhanced image after histogram equalization is displayed
+
+
+<img width="552" height="343" alt="download" src="https://github.com/user-attachments/assets/e57f1db4-f1a6-4ce2-85ff-ef80a00855d2" />
+
+
+- Histogram of enhanced grayscale image shows improved contrast
+
+<img width="552" height="343" alt="download" src="https://github.com/user-attachments/assets/18f4c63d-3a8b-4bba-bc4a-a80fbcd7385d" />
+
+
 
 ### Color Image Histogram Equalization
 
 - Original color image is displayed  
 - Histogram of B, G, R channels is plotted  
 - Enhanced image after HSV-based equalization is displayed  
-- Histogram of enhanced image shows better intensity distribution  
+- Histogram of enhanced image shows better intensity distribution
+
+<img width="1947" height="414" alt="download" src="https://github.com/user-attachments/assets/71c22cfc-7efd-475f-9670-75f8dd964d44" />
+
+<img width="1246" height="372" alt="download" src="https://github.com/user-attachments/assets/9baba97a-22d5-4a1f-a030-5f9cd7995cf6" />
 
 ---
 
