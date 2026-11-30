@@ -68,7 +68,7 @@ Display original color image, histogram, enhanced image, and enhanced histogram 
 ### Developed By:
 
 ### Name:  Sasinthara S
-### Reg. No:  212223110058
+### Reg. No:  212223110045
 
 ## Program
 ```
